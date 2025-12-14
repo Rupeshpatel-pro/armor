@@ -1,3 +1,23 @@
+let lastScrollY = window.scrollY;
+    const navbar = document.querySelector('header');
+    
+    window.addEventListener('scroll', () => {
+      const currentScrollY = window.scrollY;
+      
+      if (currentScrollY > lastScrollY && currentScrollY > 100) {
+        // Scrolling down - hide navbar
+        navbar.style.transform = 'translateY(-100%)';
+      } else {
+        // Scrolling up - show navbar
+        navbar.style.transform = 'translateY(0)';
+      }
+      
+      lastScrollY = currentScrollY;
+});
+
+
+
+
 // JS for Sound Waves Animation
 const particlesContainer = document.getElementById('particles');
 function createParticle() {
